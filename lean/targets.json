@@ -24,6 +24,30 @@
           "value": "实三维情形检验 Hornich–Hlawka 不等式成立的指数边界。若命题成立，取三个互不相交且等长的区间即可推出同一指数范围的 Lᵖ(0,1) 也不满足该不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict binder excludes p = 2 and includes every greater finite real exponent. The conjunction separately includes p = ∞. Zero coordinates give 0 raised to a positive power, so each finite formula is defined.",
+        "correspondence": {
+          "conclusion": "Each allowed exponent admits a triple whose four individual and total-sum norm terms are strictly smaller in sum than the three pair-sum terms.",
+          "correspondence": "Lean expresses (2.2) as the universal pair-sum ≤ four-term comparison. Negating that quantified predicate is equivalent, by classical quantifier negation and total order on ℝ, to the existence of the strict violation in the frozen text.",
+          "definitions": "Page 4 defines the real coordinate ℓᵖ norm. The frozen text gives the three-coordinate formula and the sup norm at infinity. Page 3, equation (2.2), defines the Hornich–Hlawka property for a norm.",
+          "hypotheses": "The carrier is ℝ³ with pointwise addition. For the finite branch p is real and strictly greater than 2. The endpoint branch uses the maximum absolute coordinate.",
+          "reviewer": "site-review-0KSfjojhaa54de0CLSTFELl0qj2EmsZz7KAmf9ncSdg",
+          "scope": "The target covers all of Problem 1, including infinity. Problem 2 and the variable-exponent, Sobolev, multiplicative, norm-power and operator questions have different domains or conclusions.",
+          "source_statement": "Page 5 of arXiv:2407.03278v1, §3, Problem 1 asks to prove that no real ℓᵖ(3) with p in (2,∞] is a Hornich–Hlawka space."
+        },
+        "dependencies": "The frozen Lean file explicitly imports Mathlib.Analysis.SpecialFunctions.Pow.Real. Its real-power operations, real order and pointwise function addition suffice for the statement, with no TrureTuring proof import.",
+        "domains": "Fin 3 → ℝ identifies with real triples via the ordered coordinates 0, 1 and 2. Function addition is coordinatewise, and the norm values and the finite exponent are real.",
+        "evidence": {
+          "audit_sha256": "0c0e6c782f37fa4fba7156cabf188c1438b26f47e4609dcaeac1f8b9a34df44e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e11c217a0db2d8e865314957a130327829c23708e31a2b5862a974dc7a368be"
+        },
+        "nonvacuity": "The finite exponent domain contains p = 3, and the endpoint has the same nonempty carrier as the finite family. Page 5 gives a strict violation at infinity and throughout the finite range above the stated cutoff.",
+        "preparer": "site-publication-a18b3358c5a792c4fead8aeda2199ffcb198e5ea",
+        "reviewer": "site-review-0KSfjojhaa54de0CLSTFELl0qj2EmsZz7KAmf9ncSdg",
+        "source_sha256": "202e50d7e8253230cabdc727f765780bfc2b77439b6f8bdf245d3fda48cdb85c",
+        "target_digest": "d9be7d8a520209c7928279abb80c43fde4489c93ee6c59e06f0eb567a5850101"
+      },
       "source": {
         "authors": [
           "Dan-Ştefan Marinescu",
@@ -35,7 +59,7 @@
         "revision": "a18b3358c5a792c4fead8aeda2199ffcb198e5ea",
         "sha256": "202e50d7e8253230cabdc727f765780bfc2b77439b6f8bdf245d3fda48cdb85c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9be7d8a520209c7928279abb80c43fde4489c93ee6c59e06f0eb567a5850101"
     }
   }

@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "On $\\mathbb R^3$ use the norm\n$$\n\\|x\\|_p = \\left(\\sum_{i=1}^3 |x_i|^p\\right)^{1/p}\\quad(2<p<\\infty),",
+      "id": "finite-norm",
+      "lean_fragment": "noncomputable def hornichHlawkaLpThreeNorm (p : ℝ) (x : Fin 3 → ℝ) : ℝ :=\n  (|x 0| ^ p + |x 1| ^ p + |x 2| ^ p) ^ (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad \\|x\\|_\\infty = \\max_{1\\le i\\le 3}|x_i|.",
+      "id": "infinite-norm",
+      "lean_fragment": "def hornichHlawkaLInfThreeNorm (x : Fin 3 → ℝ) : ℝ :=\n  max (max |x 0| |x 1|) |x 2|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\|x\\|_p+\\|y\\|_p+\\|z\\|_p+\\|x+y+z\\|_p\n<\n\\|x+y\\|_p+\\|y+z\\|_p+\\|z+x\\|_p\n$$",
+      "id": "universal-property",
+      "lean_fragment": "def hornichHlawkaOnRealTriples (n : (Fin 3 → ℝ) → ℝ) : Prop :=\n  ∀ x y z : Fin 3 → ℝ, n (x + y) + n (y + z) + n (z + x) ≤\n    n x + n y + n z + n (x + y + z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for each $p\\in(2,\\infty]$ there exist $x,y,z\\in\\mathbb R^3$ for which",
+      "id": "full-exponent-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ p : ℝ, 2 < p → ¬ hornichHlawkaOnRealTriples (hornichHlawkaLpThreeNorm p)) ∧\n    ¬ hornichHlawkaOnRealTriples hornichHlawkaLInfThreeNorm",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a18b3358c5a792c4fead8aeda2199ffcb198e5ea",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target spells out both norms and the seven-term inequality on real triples. It makes the finite-exponent quantifier and the maximum-norm endpoint explicit.",
+      "credit": "Dan-Ştefan Marinescu and Constantin P. Niculescu pose the full question in arXiv:2407.03278v1, §3, Problem 1. Their displayed triple proves failure for finite p above log(3)/(log(3) − log(2)) and at infinity.",
+      "motivation": "The question asks where the Hornich–Hlawka property ceases to hold in the real three-dimensional ℓᵖ family. A counterexample in each of these spaces transfers to Lᵖ(0,1) by a linear isometry using three disjoint intervals of equal length.",
+      "statement": "On $\\mathbb R^3$ use the norm\n$$\n\\|x\\|_p = \\left(\\sum_{i=1}^3 |x_i|^p\\right)^{1/p}\\quad(2<p<\\infty),\n\\qquad \\|x\\|_\\infty = \\max_{1\\le i\\le 3}|x_i|.\n$$\nProve that for each $p\\in(2,\\infty]$ there exist $x,y,z\\in\\mathbb R^3$ for which\n$$\n\\|x\\|_p+\\|y\\|_p+\\|z\\|_p+\\|x+y+z\\|_p\n<\n\\|x+y\\|_p+\\|y+z\\|_p+\\|z+x\\|_p\n$$",
+      "title": "Failure of the Hornich–Hlawka inequality in real $\\ell^p(3)$ for $2<p\\le\\infty$"
+    },
+    "zh": {
+      "contribution": "Lean 写出实三元组的两种范数及七项不等式，分别表达有限指数的全称量词和使用最大值范数的无穷端点。",
+      "credit": "Dan-Ştefan Marinescu 和 Constantin P. Niculescu 在 arXiv:2407.03278v1 第 3 节提出 Problem 1。该题之前的三元组反例覆盖超过对数阈值的有限指数以及无穷端点。",
+      "motivation": "原题考察实三维 ℓᵖ 空间满足 Hornich–Hlawka 不等式的指数边界。用三个等长且互不相交的区间可以将每个指数下的反例等距移到 Lᵖ(0,1)。",
+      "statement": "在 $\\mathbb R^3$ 上定义范数\n$$\n\\|x\\|_p = \\left(\\sum_{i=1}^3 |x_i|^p\\right)^{1/p}\\quad(2<p<\\infty),\n\\qquad \\|x\\|_\\infty = \\max_{1\\le i\\le 3}|x_i|.\n$$\n证明对每个 $p\\in(2,\\infty]$，都存在 $x,y,z\\in\\mathbb R^3$ 使\n$$\n\\|x\\|_p+\\|y\\|_p+\\|z\\|_p+\\|x+y+z\\|_p\n<\n\\|x+y\\|_p+\\|y+z\\|_p+\\|z+x\\|_p\n$$",
+      "title": "$2<p\\le\\infty$ 时实空间 $\\ell^p(3)$ 中的 Hornich–Hlawka 不等式失效"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-052830-3B2A-HornichHlawkaLpThreePGreaterThanTwo",
+  "review_scope": {
+    "boundary_cases": "The strict binder excludes p = 2 and includes every greater finite real exponent. The conjunction separately includes p = ∞. Zero coordinates give 0 raised to a positive power, so each finite formula is defined.",
+    "correspondence": {
+      "conclusion": "Each allowed exponent admits a triple whose four individual and total-sum norm terms are strictly smaller in sum than the three pair-sum terms.",
+      "correspondence": "Lean expresses (2.2) as the universal pair-sum ≤ four-term comparison. Negating that quantified predicate is equivalent, by classical quantifier negation and total order on ℝ, to the existence of the strict violation in the frozen text.",
+      "definitions": "Page 4 defines the real coordinate ℓᵖ norm. The frozen text gives the three-coordinate formula and the sup norm at infinity. Page 3, equation (2.2), defines the Hornich–Hlawka property for a norm.",
+      "hypotheses": "The carrier is ℝ³ with pointwise addition. For the finite branch p is real and strictly greater than 2. The endpoint branch uses the maximum absolute coordinate.",
+      "reviewer": "site-review-0KSfjojhaa54de0CLSTFELl0qj2EmsZz7KAmf9ncSdg",
+      "scope": "The target covers all of Problem 1, including infinity. Problem 2 and the variable-exponent, Sobolev, multiplicative, norm-power and operator questions have different domains or conclusions.",
+      "source_statement": "Page 5 of arXiv:2407.03278v1, §3, Problem 1 asks to prove that no real ℓᵖ(3) with p in (2,∞] is a Hornich–Hlawka space."
+    },
+    "dependencies": "The frozen Lean file explicitly imports Mathlib.Analysis.SpecialFunctions.Pow.Real. Its real-power operations, real order and pointwise function addition suffice for the statement, with no TrureTuring proof import.",
+    "domains": "Fin 3 → ℝ identifies with real triples via the ordered coordinates 0, 1 and 2. Function addition is coordinatewise, and the norm values and the finite exponent are real.",
+    "nonvacuity": "The finite exponent domain contains p = 3, and the endpoint has the same nonempty carrier as the finite family. Page 5 gives a strict violation at infinity and throughout the finite range above the stated cutoff.",
+    "preparer": "site-publication-a18b3358c5a792c4fead8aeda2199ffcb198e5ea",
+    "reviewer": "site-review-0KSfjojhaa54de0CLSTFELl0qj2EmsZz7KAmf9ncSdg",
+    "source_sha256": "202e50d7e8253230cabdc727f765780bfc2b77439b6f8bdf245d3fda48cdb85c",
+    "target_digest": "d9be7d8a520209c7928279abb80c43fde4489c93ee6c59e06f0eb567a5850101"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dan-Ştefan Marinescu",
+      "Constantin P. Niculescu"
+    ],
+    "locator": "Section 3, Problem 1, printed p. 5. Definition and inequality (2.2) in Section 2, p. 3. The real ℓᵖ(N) norm is defined in Section 3, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Marinescu and Niculescu give an explicit triple on p. 5. Its four individual and triple-sum norms total 4·3^(1/p) and its three pair-sum norms total 6 at finite p, so it works for p > log(3)/(log(3) − log(2)). At p = ∞ these totals are 4 and 6. The survey poses the full range as Problem 1.",
+    "revision": "a18b3358c5a792c4fead8aeda2199ffcb198e5ea",
+    "sha256": "202e50d7e8253230cabdc727f765780bfc2b77439b6f8bdf245d3fda48cdb85c"
+  },
+  "source_digest": "202e50d7e8253230cabdc727f765780bfc2b77439b6f8bdf245d3fda48cdb85c",
+  "sources": {
+    "README.md": {
+      "sha256": "202e50d7e8253230cabdc727f765780bfc2b77439b6f8bdf245d3fda48cdb85c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\n\n/-- The finite-exponent ℓᵖ norm on real triples. -/\nnoncomputable def hornichHlawkaLpThreeNorm (p : ℝ) (x : Fin 3 → ℝ) : ℝ :=\n  (|x 0| ^ p + |x 1| ^ p + |x 2| ^ p) ^ (1 / p)\n\n/-- The ℓ∞ norm on real triples. -/\ndef hornichHlawkaLInfThreeNorm (x : Fin 3 → ℝ) : ℝ :=\n  max (max |x 0| |x 1|) |x 2|\n\n/-- The norm inequality (2.2) from Marinescu and Niculescu. -/\ndef hornichHlawkaOnRealTriples (n : (Fin 3 → ℝ) → ℝ) : Prop :=\n  ∀ x y z : Fin 3 → ℝ, n (x + y) + n (y + z) + n (z + x) ≤\n    n x + n y + n z + n (x + y + z)\n\n/-- Problem 1 in arXiv:2407.03278v1, including the ℓ∞ endpoint. -/\ndef wishpool_target_prop : Prop :=\n  (∀ p : ℝ, 2 < p → ¬ hornichHlawkaOnRealTriples (hornichHlawkaLpThreeNorm p)) ∧\n    ¬ hornichHlawkaOnRealTriples hornichHlawkaLInfThreeNorm\n",
+    "state": "preparing",
+    "target_digest": "d9be7d8a520209c7928279abb80c43fde4489c93ee6c59e06f0eb567a5850101"
+  },
+  "target_id": "proposition"
+}
