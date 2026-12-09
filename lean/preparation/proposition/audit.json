@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If a coordinate is zero its contribution is zero for positive p. At the zero triple the outer base is zero and the outer exponent is positive.",
+      "clause": "finite-norm",
+      "conclusion": "The three explicit summands in Lean are exactly the terms of the p. 4 formula at N = 3. Applying the outer real power gives the norm value used in (2.2).",
+      "definitions": "The finite norm in §3, p. 4 uses the sum of p-th powers of the absolute coordinates, raised to 1/p. Coordinates 1, 2 and 3 in print correspond to 0, 1 and 2 in Lean.",
+      "dependencies": "The explicit Mathlib real-power import supplies real exponentiation for the real bases and exponent used in the printed finite norm.",
+      "hypotheses": "The target supplies p > 2 at every finite use, so p and 1/p are positive and all three real-power bases lie in the nonnegative reals.",
+      "nonvacuity": "The real triple (1,0,0) has norm one for every allowed finite exponent, so the clause gives a nontrivial norm value.",
+      "quantifiers": "The norm takes an arbitrary real triple and a real parameter p. The final finite branch instantiates it for each p strictly above 2.",
+      "scope_and_credit": "The finite norm is the standard real ℓᵖ(N) formula recorded by Marinescu and Niculescu in §3, p. 4 and specialized to N = 3 on p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied coordinate magnitudes give their common maximum. If all coordinates vanish, the endpoint norm is zero.",
+      "clause": "infinite-norm",
+      "conclusion": "The frozen maximum from index 1 to 3 and the two Lean max applications produce the same value for each real triple.",
+      "definitions": "The nested binary maxima choose the largest of the three absolute values, which is the ℓ∞ norm in the endpoint of §3, p. 5.",
+      "dependencies": "Absolute value and maximum use the ordinary order of ℝ. No limiting identity or convergence assumption is used to define this endpoint.",
+      "hypotheses": "Each coordinate lies in ℝ, so total order supplies the binary maxima. The endpoint has no finite exponent parameter or auxiliary assumption.",
+      "nonvacuity": "The triple (−1,1,1) from the paper has maximum norm 1, while its sum with (1,−1,1) has maximum norm 2.",
+      "quantifiers": "The endpoint norm takes every real triple. Its coordinate maximum ranges over the same three indices as the finite-exponent norm.",
+      "scope_and_credit": "Marinescu and Niculescu include infinity both in their explicit counterexample range and in the statement of Problem 1 on p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality satisfies (2.2), so it cannot witness failure. If one vector is zero then both sides coincide for either specified norm.",
+      "clause": "universal-property",
+      "conclusion": "The universal predicate expresses the weak inequality with pair sums first. In ℝ the negation of that comparison is the strict four-term < pair-sum inequality in the excerpt.",
+      "definitions": "The three terms on the left in Lean are the norms of x+y, y+z, z+x. The four terms on the right are the norms of x, y, z, and x+y+z.",
+      "dependencies": "Pointwise addition supplies the vector sums. Classical quantifier negation and the real order law ¬(a ≤ b) ↔ b < a supply the logical correspondence.",
+      "hypotheses": "The binders restrict only the carrier. The inequality considers every triple in one fixed norm, with coordinatewise vector addition.",
+      "nonvacuity": "The excerpt describes strict witnesses, illustrated by p. 5 at infinity where the four terms total 4 and the pair-sum terms total 6.",
+      "quantifiers": "Equation (2.2), §2, p. 3 universally quantifies three vectors. Negating its three binders gives the three existential witnesses in the manuscript.",
+      "scope_and_credit": "The predicate is the norm comparison the survey names in Definition (2.2). Problem 1 asks for its failures in the stated ℓᵖ spaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite p = 2 case is outside the original interval. The logarithmic cutoff and all finite p strictly between 2 and the cutoff remain included in the target, and infinity is included explicitly.",
+      "clause": "full-exponent-range",
+      "conclusion": "The conjunction establishes failure of (2.2) at every member of the extended exponent interval. Each negated predicate is equivalent to existence of the strict violation.",
+      "definitions": "The finite conjunct applies the coordinate p-norm and the final conjunct applies the maximum norm, which realizes the extended exponent interval in Problem 1.",
+      "dependencies": "The two earlier norm definitions and the seven-term predicate suffice for the target. The Lean declaration also permits checking the witness form with not_forall and not_le.",
+      "hypotheses": "The sole finite-exponent restriction is the strict comparison 2 < p. Infinity lies in the separate conjunct and shares the real three-dimensional carrier.",
+      "nonvacuity": "The open interval includes finite exponents below and above the paper's cutoff, for example 5/2 and 3, and separately includes infinity.",
+      "quantifiers": "The real exponent binder is outside the negation of the norm predicate, allowing the strict counterexample triple to depend on each finite exponent. Infinity has its own witness triple.",
+      "scope_and_credit": "Problem 1 is posed by Marinescu and Niculescu on p. 5. Their triple gives strict failure only above log(3)/(log(3) − log(2)) and at infinity, with equality for that triple at the cutoff.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e11c217a0db2d8e865314957a130327829c23708e31a2b5862a974dc7a368be",
+  "repository": "lean4human/L4H-20261209-052830-3B2A-HornichHlawkaLpThreePGreaterThanTwo",
+  "reviewer_operation": "site-review-0KSfjojhaa54de0CLSTFELl0qj2EmsZz7KAmf9ncSdg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 1 on p. 5 of arXiv:2407.03278v1 asks for failure in every real ℓᵖ(3) with 2 < p ≤ ∞. The finite norm is the N = 3 specialization of the formula in §3, p. 4, and the endpoint is the maximum absolute coordinate. The comparison signs and all seven arguments agree with §2, p. 3, equation (2.2). For each allowed exponent, classical negation of its universal comparison produces a triple with the strict reverse inequality in the frozen manuscript. Lean keeps the real exponent outside that negation and includes infinity explicitly. The authors' displayed triple has four-term total 4·3^(1/p) and pair-sum total 6 for finite p, and the totals are 4 and 6 at infinity. This accounts for the scope of the prior written result and of the full question. The p. 5 implication for Lᵖ(0,1) is a consequence of Problem 1, and the other questions in the survey have distinct statements.",
+  "source_digest": "202e50d7e8253230cabdc727f765780bfc2b77439b6f8bdf245d3fda48cdb85c",
+  "target_id": "proposition"
+}
